@@ -1203,11 +1203,18 @@ with tabs[2]:
                 use_container_width=True
             )
 
-        matrix = pd.DataFrame(
-            weights,
-            index=list(sequence),
-            columns=list(sequence)
-        )
+      
+position_labels = [
+    f"{base}{index + 1}"
+    for index, base in enumerate(sequence)
+]
+
+matrix = pd.DataFrame(
+    weights,
+    index=position_labels,
+    columns=position_labels
+)
+
 
         st.subheader("Interactive Attention Matrix")
 
