@@ -1084,8 +1084,7 @@ with tabs[1]:
                 "text/markdown",
                 use_container_width=True
             )
-
-
+        
 # =========================================================
 # TAB 3: mRNA ATTENTION
 # =========================================================
@@ -1123,11 +1122,13 @@ with tabs[2]:
         320
     )
 
+    # RNA sequence input
     sequence = st.text_input(
         "Enter RNA Sequence",
         "ACGUACGUACGGCUA"
     ).upper().strip()
 
+    # Compute attention
     if st.button(
         "Compute Attention",
         type="primary"
@@ -1136,13 +1137,11 @@ with tabs[2]:
         try:
 
             if not 5 <= len(sequence) <= 50:
-
                 raise ValueError(
                     "Sequence length must be between 5 and 50."
                 )
 
             if any(base not in "ACGU" for base in sequence):
-
                 raise ValueError(
                     "Only A, C, G and U are accepted."
                 )
@@ -1153,6 +1152,7 @@ with tabs[2]:
                     encode_sequence(sequence)
                 )
 
+            # Save attention heatmap
             plot_path = (
                 FIGURES_DIR / "attention_heatmap.png"
             )
@@ -1163,21 +1163,23 @@ with tabs[2]:
                 str(plot_path)
             )
 
+            # Save results in session state
             st.session_state["attention"] = {
                 "weights": weights,
                 "sequence": sequence
             }
 
-        except Exception as exc:
+            st.success("Attention computed successfully!")
 
+        except Exception as exc:
             st.error(str(exc))
 
+    # Display attention results
     if "attention" in st.session_state:
 
         attention = st.session_state["attention"]
 
         weights = attention["weights"]
-
         sequence = attention["sequence"]
 
         st.divider()
@@ -1194,42 +1196,45 @@ with tabs[2]:
             f"{weights.shape[0]} × {weights.shape[1]}"
         )
 
+        # Display attention heatmap
         attention_image = get_attention_image()
 
         if attention_image:
-
             st.image(
                 str(attention_image),
                 use_container_width=True
             )
 
-      
-position_labels = [
-    f"{base}{index + 1}"
-    for index, base in enumerate(sequence)
-]
+        # Unique nucleotide position labels
+        position_labels = [
+            f"{base}{index + 1}"
+            for index, base in enumerate(sequence)
+        ]
 
-matrix = pd.DataFrame(
-    weights,
-    index=position_labels,
-    columns=position_labels
-)
-
+        # Create attention DataFrame
+        matrix = pd.DataFrame(
+            weights,
+            index=position_labels,
+            columns=position_labels
+        )
 
         st.subheader("Interactive Attention Matrix")
 
         st.dataframe(
-            matrix.style.format("{:.3f}")
-            .background_gradient(cmap="YlGnBu"),
+            matrix.style.format("{:.3f}").background_gradient(
+                cmap="YlGnBu"
+            ),
             use_container_width=True,
             height=400
         )
 
+        # Attention validation
         st.metric(
             "Maximum Row Sum Error",
-            f"{np.max(np.abs(weights.sum(axis=1)-1)):.6f}"
+            f"{np.max(np.abs(weights.sum(axis=1) - 1)):.6f}"
         )
 
+        # Download attention matrix
         st.download_button(
             "Download Attention Matrix",
             matrix.to_csv(),
