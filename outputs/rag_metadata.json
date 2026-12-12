@@ -1,0 +1,6 @@
+{
+  "model": "models/all-mpnet-base-v2",
+  "chunks": 3,
+  "chunk_size_words": 330,
+  "overlap_words": 50
+}

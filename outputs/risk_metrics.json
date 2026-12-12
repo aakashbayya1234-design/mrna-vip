@@ -1,0 +1,104 @@
+{
+  "rows": 500,
+  "missing_before_imputation": {
+    "Patient_ID": 0,
+    "Age": 0,
+    "Biomarker_Level": 20,
+    "Pre_Existing_Conditions": 0,
+    "Vaccine_Dose_mcg": 0,
+    "Prior_Reaction_History": 308,
+    "Reaction_Score": 0
+  },
+  "class_balance": {
+    "0": 255,
+    "1": 245
+  },
+  "models": {
+    "logistic_regression": {
+      "accuracy": 0.71,
+      "f1": 0.7010309278350515,
+      "roc_auc": 0.7911164465786314,
+      "classification_report": {
+        "0": {
+          "precision": 0.7115384615384616,
+          "recall": 0.7254901960784313,
+          "f1-score": 0.7184466019417476,
+          "support": 51.0
+        },
+        "1": {
+          "precision": 0.7083333333333334,
+          "recall": 0.6938775510204082,
+          "f1-score": 0.7010309278350515,
+          "support": 49.0
+        },
+        "accuracy": 0.71,
+        "macro avg": {
+          "precision": 0.7099358974358975,
+          "recall": 0.7096838735494198,
+          "f1-score": 0.7097387648883995,
+          "support": 100.0
+        },
+        "weighted avg": {
+          "precision": 0.7099679487179488,
+          "recall": 0.71,
+          "f1-score": 0.7099129216294665,
+          "support": 100.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          37,
+          14
+        ],
+        [
+          15,
+          34
+        ]
+      ]
+    },
+    "random_forest": {
+      "accuracy": 0.68,
+      "f1": 0.6862745098039216,
+      "roc_auc": 0.7627050820328131,
+      "classification_report": {
+        "0": {
+          "precision": 0.7021276595744681,
+          "recall": 0.6470588235294118,
+          "f1-score": 0.673469387755102,
+          "support": 51.0
+        },
+        "1": {
+          "precision": 0.660377358490566,
+          "recall": 0.7142857142857143,
+          "f1-score": 0.6862745098039216,
+          "support": 49.0
+        },
+        "accuracy": 0.68,
+        "macro avg": {
+          "precision": 0.681252509032517,
+          "recall": 0.680672268907563,
+          "f1-score": 0.6798719487795117,
+          "support": 100.0
+        },
+        "weighted avg": {
+          "precision": 0.6816700120433561,
+          "recall": 0.68,
+          "f1-score": 0.6797438975590236,
+          "support": 100.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          33,
+          18
+        ],
+        [
+          14,
+          35
+        ]
+      ]
+    }
+  },
+  "selected_model": "logistic_regression",
+  "selection_metric": "test-set F1; educational demonstration only"
+}

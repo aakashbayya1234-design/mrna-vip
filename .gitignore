@@ -1,0 +1,7 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.env
+outputs/chroma_store/
+outputs/retrieval_log.jsonl
